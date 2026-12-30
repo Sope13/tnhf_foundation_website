@@ -1,4 +1,4 @@
-### The New Hope Foundation Website
+# The New Hope Foundation Website
 
 This repository has two major parts:
 
@@ -16,7 +16,7 @@ The React app sends API requests to the Django backend at `http://localhost:8000
    - MySQL server
    - A terminal or PowerShell window
 
-### Running the project
+## Running the project
 
    Use two terminal windows at the same time:
    
