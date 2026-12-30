@@ -1,0 +1,123 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Reject Item — Remarks{% endblock %}
+
+{% block content %}
+<style>
+    .reject-form-container {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .reject-form-container h2 {
+        color: #dc3545;
+        margin-bottom: 10px;
+    }
+    .reject-form-container p.info {
+        color: #666;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+    .reject-form-container label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #333;
+    }
+    .reject-form-container textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+        resize: vertical;
+        box-sizing: border-box;
+    }
+    .reject-form-container textarea:focus {
+        border-color: #dc3545;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(220,53,69,0.15);
+    }
+    .reject-form-container .btn-row {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+    }
+    .reject-form-container .btn-reject {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    .reject-form-container .btn-reject:hover {
+        background: #c82333;
+    }
+    .reject-form-container .btn-cancel {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+    .reject-form-container .btn-cancel:hover {
+        background: #5a6268;
+    }
+    .item-details {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 5px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+    .item-details strong {
+        color: #333;
+    }
+</style>
+
+<div class="reject-form-container">
+    <h2>⚠ Reject {{ item_type }}</h2>
+    <p class="info">You are about to reject the following item. You may optionally add remarks explaining the reason for rejection.</p>
+
+    <div class="item-details">
+        <strong>{{ item_type }}:</strong> {{ item_label }}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="apply" value="1" />
+
+        {% if action_name %}
+        <input type="hidden" name="action" value="{{ action_name }}" />
+        {% endif %}
+
+        {% if queryset %}
+        {% for obj in queryset %}
+        <input type="hidden" name="_selected_action" value="{{ obj.pk }}" />
+        {% endfor %}
+        {% endif %}
+
+        <label for="rejection_remarks">Rejection Remarks (optional):</label>
+        <textarea name="rejection_remarks" id="rejection_remarks" placeholder="Enter reason for rejection (optional)..."></textarea>
+
+        <div class="btn-row">
+            <button type="submit" class="btn-reject">Confirm Rejection</button>
+            <a href="{{ cancel_url }}" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
