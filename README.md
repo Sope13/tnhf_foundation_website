@@ -1,4 +1,4 @@
-# The New Hope Foundation
+### The New Hope Foundation Website
 
 This repository has two major parts:
 
@@ -7,7 +7,7 @@ This repository has two major parts:
 
 The React app sends API requests to the Django backend at `http://localhost:8000`.
 
-===> Requirements
+## Requirements
 
    Recommended tools before starting:
    
@@ -16,7 +16,7 @@ The React app sends API requests to the Django backend at `http://localhost:8000
    - MySQL server
    - A terminal or PowerShell window
 
-## Running the project
+### Running the project
 
    Use two terminal windows at the same time:
    
@@ -30,7 +30,7 @@ The React app sends API requests to the Django backend at `http://localhost:8000
    The frontend will display content by fetching it from the backend.
    
 
-===> Project structure overview
+## Project structure overview
 
    ```
    The_New_Hope_Foundation/
@@ -48,7 +48,7 @@ The React app sends API requests to the Django backend at `http://localhost:8000
       └─ users/
    ```
 
-===> Where key functionality lives
+## Where key functionality lives
 
    - React page routing and UI: `frontend/src/pages/`
    - Authentication context: `frontend/src/context/AuthContext.jsx`
